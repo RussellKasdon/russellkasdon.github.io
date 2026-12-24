@@ -11,7 +11,7 @@ window.SITE = {
   heroImage: { src: "img/braille-hero.webp", alt: "Braille printer with a dark blue acrylic base, a wood card frame and a lime green print head on steel rails", caption: "Braille printer, 2022", link: "#braille-printer" },
   // The button at the top of the home page that plays a short film of the portfolio. Set to null to remove it.
   summary: { label: "View portfolio summary as a video", video: "img/summary.mp4", poster: "img/summary.jpg", note: "75 seconds, no sound" },
-  email: "russellkasdon@gmail.com",
+  email: "kasdonrussell@gmail.com",
   linkedin: "https://www.linkedin.com/in/russell-kasdon",
 
   // Each project has a panel on the home page and its own page (#id).
