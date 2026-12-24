@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Russell Kasdon portfolio</title>
+<meta name="description" content="Engineering projects, graphic design and art by Russell Kasdon, a mechanical engineering student at Rensselaer Polytechnic Institute.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Russell Kasdon, Mechanical Engineering Portfolio">
+<meta property="og:description" content="Engineering projects, graphic design and art.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://russellkasdon.github.io/">
+<meta property="og:image" content="https://russellkasdon.github.io/img/summary.jpg">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=STIX+Two+Text:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="pad"><a href="#home" aria-label="Russell Kasdon, home"><img src="img/logo.svg" alt="RK logo" width="47" height="38"></a>
+<nav aria-label="Pages"><a href="#engineering">Projects</a><a href="#experience">Experience</a><a href="#design">Design</a><a href="#art">Art</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav></div><div id="bar"></div></header>
+<main>
+<div id="home" data-view="home">
+<section class="hero"><img class="mark" src="img/logo-white.svg" alt=""><div class="txt pad"><h1>Russell<br>Kasdon</h1><div class="row"><div><p id="headline"></p><p id="intro"></p><div class="btns"><a class="btn" href="#engineering">View projects</a><a class="btn alt" href="#experience">Experience</a><button type="button" class="btn alt play" id="playSum" hidden></button></div></div></div></div><img class="obj" id="heroObj" alt=""><a class="cap" id="heroCap"></a></section>
+<div id="engineering"></div>
+<section class="boom me"><div class="hold"><canvas role="img" aria-label="Russell Kasdon looking at the camera and waving, then a close view"></canvas><div class="say pad"><h2 class="big">Experience</h2><p>Two summers of internship experience in mechanical design and manufacturing analysis, with technical skills in CAD, prototyping, testing and programming.</p><a class="btn" href="#experience">Experience and skills</a></div></div></section>
+<section class="band night logos"><div class="pad"><div class="head"><h2 class="big">Graphic Design and Animation</h2><a class="btn" href="#design">View design work</a></div><div class="logorow"></div></div></section>
+<div class="duo"><section class="over drift"><img src="img/art-harbor.jpg" alt=""><div class="say pad"><h2 class="big">Art</h2><a class="btn" href="#art">View art</a></div></section>
+<section class="over drift"><img src="img/tennis-shoe-drawing.jpg" alt=""><div class="say pad"><h2 class="big">Interests</h2><a class="btn" href="#interests">View interests</a></div></section></div>
+</div>
+<div id="pages"></div>
+<div data-view="experience" hidden>
+<section class="band ice"><div class="pad"><div class="split"><h1 class="big">Experience</h1><div id="face"></div></div><div class="jobs" id="jobs"></div></div></section>
+<section class="band sky"><div class="pad"><h2>Education</h2><div class="jobs" id="edu"></div></div></section>
+<section class="band blue"><div class="pad"><h2>Technical Skills</h2><dl class="kv" id="skills"></dl></div></section>
+</div>
+<div data-view="design" hidden>
+<section class="band night logos"><div class="pad"><h1 class="big">Graphic Design and Animation</h1><nav class="jump" id="jump" aria-label="On this page"></nav><h2 style="margin-top:clamp(40px,6vw,88px)">Logos</h2><p class="meta" style="margin-top:18px">Digital logos created in Procreate for three clients.</p><div class="logorow"></div></div></section>
+<div id="sets"></div>
+<section class="set night" id="animation"><div class="pad rv"><h2>Animation and Video</h2></div><div class="vids" id="vids"></div></section>
+<div id="setsEnd"></div>
+</div>
+<div data-view="art" hidden>
+<section class="mist" style="padding-top:clamp(40px,6vw,88px)"><div class="pad" style="margin-bottom:36px"><h1 class="big">Art</h1><p class="meta" style="margin-top:18px">Realism studies shown with their reference photos, followed by selected work in a range of media.</p></div><div id="realism"></div></section>
+<section class="night"><div class="wall drift" id="wall"></div></section>
+</div>
+<div data-view="interests" hidden><section class="band ice"><div class="pad"><h1 class="big">Interests</h1></div></section><div id="hobs"></div></div>
+</main>
+<footer class="night" id="contact"><img src="img/hand-envelope.webp" width="1556" height="1265" alt="A hand holding out a white envelope" loading="lazy"><div class="pad"><h2 class="big">Contact</h2><div id="links"></div></div></footer>
+<dialog id="box" aria-label="Enlarged picture"><img id="boxImg" alt=""><form method="dialog"><span id="boxCap"></span><button>Close</button></form></dialog>
+<dialog id="film" aria-label="Portfolio summary video"><video controls playsinline preload="none"></video><form method="dialog"><span></span><button>Close</button></form></dialog>
+<script src="content.js"></script>
+<script src="attachment-model.js"></script><script src="weapon-model.js"></script><script src="viewer-3d.js"></script><script src="app.js"></script>
+</body>
+</html>
