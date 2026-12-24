@@ -239,7 +239,7 @@ window.SITE = {
   // Or use link: "https://youtu.be/..." with a poster picture instead of video.
   animation: [
     { title: "Searing Point", text: "Title sequence for a fictional cooking competition show. Made in Adobe After Effects for 2D Motion Graphics, RPI. The credits are part of the fiction: they use the names of friends, with permission, who did not work on the project.", video: "img/title-sequence.mp4", poster: "img/title-sequence.jpg" },
-    { title: "Sleep Deprivation", text: "Stylized public service announcement. Made in Adobe After Effects for 2D Motion Graphics, RPI.", video: "img/psa-sleep.mp4", poster: "img/psa-sleep.jpg" }
+    { title: "Sleep Deprivation", text: "Stylized public service announcement. Made in Adobe After Effects for 2D Motion Graphics, RPI.", video: "img/psa-sleep.mp4", poster: "img/psa-sleep.jpg", captions: "img/psa-sleep.vtt" }
   ],
   animationTodo: "",
 

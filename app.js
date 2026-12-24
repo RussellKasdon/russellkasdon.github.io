@@ -56,9 +56,9 @@
     <section class="band ice"><div class="about pad rv"><p>${e(p.summary)}</p><dl class="facts">${all(p.facts, ([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`)}</dl></div></section>
     ${p.mechanism ? mech(p.mechanism) : ""}
     ${p.versions ? `<section class="sky" style="padding-top:clamp(48px,6vw,96px)"><h2 class="pad rv">${e(p.versionsTitle)}</h2>${gal(p.versionsTitle, p.versions, v => `<div class="ver pad"><img src="${e(v.src)}" alt="${e(v.alt)}" loading="lazy"><div class="txt"><h3>${e(v.title)}</h3><p class="status">${e(v.status)}</p><p><strong>Findings:</strong> ${e(v.problem)}</p><p><strong>Action:</strong> ${e(v.change)}</p></div></div>`)}</section>` : ""}
-    ${p.clips ? `<section class="clips night${p.clips.length === 1 ? " solo" : ""}" aria-label="Test clips">${all(p.clips, c => `<figure><video class="clip" muted loop playsinline controls preload="none" poster="${e(c.src)}" src="${e(c.video)}" aria-label="${e(c.alt)}"></video><figcaption>${e(c.caption)}</figcaption></figure>`)}</section>` : ""}
+    ${p.clips ? `<section class="clips night${p.clips.length === 1 ? " solo" : ""}" aria-label="Test clips" tabindex="0">${all(p.clips, c => `<figure><video class="clip" muted loop playsinline controls preload="none" poster="${e(c.src)}" src="${e(c.video)}" aria-label="${e(c.alt)}"></video><figcaption>${e(c.caption)}</figcaption></figure>`)}</section>` : ""}
     ${p.tests ? `<section class="band ice"><div class="pad rv"><h2>${e(p.testsTitle)}</h2><table><thead><tr><th>Requirement</th><th>Target</th><th>Result</th><th>Status</th></tr></thead><tbody>${all(p.tests, r => `<tr>${all(r, c => `<td>${e(c)}</td>`)}</tr>`)}</tbody></table></div></section>` : ""}
-    ${p.points ? `<section class="band blue"><div class="two pad rv">${all(p.points, x => `<div><h3>${e(x.title)}</h3><p>${e(x.text)}</p></div>`)}</div></section>` : ""}
+    ${p.points ? `<section class="band blue"><h2 class="vh">Design Details</h2><div class="two pad rv">${all(p.points, x => `<div><h3>${e(x.title)}</h3><p>${e(x.text)}</p></div>`)}</div></section>` : ""}
     ${p.gallery ? `<section class="mist" style="padding-top:clamp(48px,6vw,96px)"><h2 class="pad rv">${e(p.galleryTitle)}</h2>${gal(p.galleryTitle, p.gallery, pic)}</section>` : ""}
     ${p.todo ? `<section class="band ice"><div class="pad">${todo(p.todo)}</div></section>` : ""}
     <section class="band ice"><a class="next pad" href="#${e(nx.id)}"><span class="meta">Next Project</span><h2>${e(nx.title)}</h2></a></section></article>`;
@@ -83,7 +83,7 @@
   $("animation").hidden = !vids.length && !S.preview;
   $("vids").innerHTML = all(vids, v => {
     const im = v.poster ? `<img src="${e(v.poster)}" alt="${e(v.title)}">` : "";
-    const m = v.video ? `<video controls playsinline preload="none" aria-label="${e(v.title)}" src="${e(v.video)}"${v.poster ? ` poster="${e(v.poster)}"` : ""}></video>` : v.link ? `<a href="${e(v.link)}" target="_blank" rel="noopener">${im}Watch ${e(v.title)}</a>` : im;
+    const m = v.video ? `<video controls playsinline preload="none" aria-label="${e(v.title)}" src="${e(v.video)}"${v.poster ? ` poster="${e(v.poster)}"` : ""}>${v.captions ? `<track kind="captions" srclang="en" label="English" src="${e(v.captions)}">` : ""}</video>` : v.link ? `<a href="${e(v.link)}" target="_blank" rel="noopener">${im}Watch ${e(v.title)}</a>` : im;
     return `<figure>${m}<figcaption><h3>${e(v.title)}</h3><p>${e(v.text)}</p></figcaption></figure>`;
   }) + todo(S.animationTodo);
   $("realism").innerHTML = gal("Realism studies", S.realism.map(r => ({ ...r, caption: `${r.title}, drawing and reference photo` })), r => `<div class="pairpic">${zoom({ src: r.drawing, alt: r.title + ", drawing" })}${zoom({ src: r.photo, alt: r.title + ", reference photo" })}</div>`);
@@ -202,7 +202,7 @@
     // One picture per video frame (30 a second), 440 x 627 units with the top of the head at (325, 47). From CLOSE on they start at x = 60.
     const W = 440, H = 627, X = 325, Y = 47, FIRST = 47, CLOSE = 126, LAST = 159, COUNT = LAST - FIRST + 1, HOLD = .4, END = HOLD + (LAST - FIRST) / 30, AHEAD = 14;
     const files = [], shots = new Map(), busy = new Set();
-    let near, s = 0, seen = false, playing = false, last = 0, raf = 0, pose = null;
+    let near, s = 0, held = false, seen = false, playing = false, last = 0, raf = 0, pose = null;
     const get = name => { const i = new Image(); i.src = `img/wave/${name}.webp`; return i; };
     const load = () => {
       if (files.length) return;
@@ -253,13 +253,16 @@
       return o;
     };
     const step = now => {
-      raf = 0; if (!seen || still && s >= END + .4) return; // visitors who ask for less motion get the wave once, without the endless movement
+      raf = 0; if (!seen || held || still && s >= END + .4) return; // visitors who ask for less motion get the wave once, without the endless movement
       const d = clamp((now - last) / 100) / 10; last = now;
       // On a slow connection playback waits for the next frame instead of jumping.
       if (s >= END ? near.complete : shot() >= 0) s = s < END ? Math.min(END, s + d) : s + d;
       if (s < END + .4) ahead(); draw(); raf = requestAnimationFrame(step);
     };
     const go = () => { if (seen && playing && files.length && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } else if (!raf) draw(); };
+    const hush = box.querySelector(".hush");
+    if (still) hush.remove();
+    else hush.addEventListener("click", () => { held = !held; hush.setAttribute("aria-pressed", held); go(); });
     addEventListener("resize", draw);
     if (!("IntersectionObserver" in window)) { s = END + 1; return load(); }
     new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) load(); }, { rootMargin: "150% 0px" }).observe(box);
@@ -337,16 +340,20 @@
     const id = location.hash.slice(1), v = views.find(x => x.dataset.view === id) || $(id)?.closest("[data-view]") || (id === "contact" ? views.find(x => !x.hidden) : null) || $("home");
     views.forEach(x => x.hidden = x !== v); if (v.dataset.view !== "design") document.querySelectorAll("#vids video").forEach(x => x.pause());
     const name = v.dataset.view, proj = S.engineering.some(p => p.id === name);
-    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + name || (proj && a.hash === "#engineering")));
+    document.querySelectorAll("nav a").forEach(a => { const on = a.hash === "#" + name || (proj && a.hash === "#engineering"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const to = id === name || !id ? null : $(id);
     if (to) to.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
     if (!seen.has(name)) {
       seen.add(name); if (name === "art") hang(); v.querySelectorAll(".gal").forEach(wire);
       if (io) v.querySelectorAll(".rv").forEach(x => { if (x.getBoundingClientRect().top > innerHeight) { x.classList.add("wait"); io.observe(x); } });
     }
-    ask();
+    ask(); return [v, to];
   };
-  addEventListener("hashchange", show); show();
+  // Screen readers and keyboards follow along to the new page, and the browser tab names it.
+  const title = document.title, named = v => { const h = v.querySelector("h1"); document.title = v.dataset.view === "home" || !h ? title : `${h.textContent} | Russell Kasdon`; return h; };
+  addEventListener("hashchange", () => { const [v, to] = show(), h = named(v), t = to || h; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+  named(show()[0]);
+  $("skip").addEventListener("click", () => { const h = views.find(x => !x.hidden).querySelector("h1"); h.tabIndex = -1; h.focus(); });
   document.fonts?.ready.then(ask);
 
   // Summary video

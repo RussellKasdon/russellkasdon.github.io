@@ -1,5 +1,8 @@
 /* Colors: indigo and light blue come from the RK logo. The rest are cool shades between them. */
 :root{color-scheme:light;--night:#120e38;--ind:#382b9b;--blue:#28549c;--peri:#829ccb;--sky:#b4c8e8;--mist:#cddcf1;--ice:#e6eefa;--aqua:#7fd3e8;--ink:#17133a;--mute:#43426a;--line:#17133a33;--g:max(4vw,16px);--top:69px}
+/* The fonts are kept with the site (both under the SIL Open Font License), so visitors' browsers never contact another company. */
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(fonts/stix-two-text.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--top)}
 body{margin:0;background:var(--ice);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -9,12 +12,16 @@ h1,h2,h3{font-family:"STIX Two Text","Times New Roman",serif;font-weight:500;lin
 h4{font-size:17px;margin:0}p{margin:0;max-width:60ch}img,video,canvas{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ind);outline-offset:3px}.night :focus-visible,.blue :focus-visible,.over :focus-visible{outline-color:var(--aqua)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:8px;z-index:9;border:0;font:inherit;font-weight:600;cursor:pointer;transform:translateY(-200%)}.skip:focus{transform:none}
+[data-view]:focus,[data-view] h1:focus{outline:none}
+.hush{position:absolute;right:var(--g);bottom:20px;z-index:2;width:44px;height:44px;border:1.5px solid;border-radius:12px;background:none;cursor:pointer;display:grid;place-items:center}.hush::before{content:"";width:12px;height:14px;border:solid;border-width:0 4px}.hush[aria-pressed=true]::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;width:0;height:0}.hush:hover{background:var(--ink);color:#fff}
 .pad{padding-inline:max(var(--g),calc((100vw - 1400px)/2))}
 .band{padding-block:clamp(56px,8vw,128px)}
 .meta{color:var(--mute)}
 .ice{background:linear-gradient(180deg,var(--ice),#d3e2f6)}
 .mist{background:linear-gradient(160deg,#d3e2f6,var(--sky))}
-.sky{background:linear-gradient(190deg,var(--sky),#86a5d6)}
+.sky{--mute:#2b2a50;background:linear-gradient(190deg,var(--sky),#86a5d6)}
 .blue{background:linear-gradient(160deg,var(--blue),#1d2f7c)}
 .night{background:linear-gradient(170deg,var(--night),#2a2080)}
 .blue,.night,.over{color:#fff;--mute:#cfdbf2;--line:#ffffff40}
@@ -36,7 +43,7 @@ nav a{flex:none;text-decoration:none;padding:12px;font-size:16px}nav a:hover,nav
 .hero .row{display:grid;grid-template-columns:minmax(0,430px) 1fr;margin-top:clamp(20px,2.6vw,40px)}
 .hero .row>div{display:grid;gap:18px}#headline{font-weight:600}
 .hero .obj{position:absolute;z-index:0;right:1vw;bottom:max(2.6vw,30px);width:min(60vw,118vh);transform:translateY(calc(var(--y,0)*-.05px));filter:drop-shadow(0 34px 26px #14205a70)}
-.hero .cap{position:absolute;right:var(--g);bottom:14px;z-index:1;color:#fff;font-size:15px;padding:8px 0}
+.hero .cap{position:absolute;right:var(--g);bottom:14px;z-index:1;color:var(--ink);font-size:15px;padding:8px 0}
 /* scroll-driven exploded models */
 .boom{position:relative;height:175vh}
 .boom .hold{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow:hidden}
@@ -91,7 +98,7 @@ h2+.gal,.rv+.gal{margin-top:clamp(24px,3vw,44px)}
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.clips figure{position:relative}
 .clips video{width:100%;height:clamp(380px,82vh,900px);object-fit:cover;background:var(--night)}
 .clips.solo{display:block}.clips.solo video{display:block;height:auto;aspect-ratio:16/9;max-height:calc(100vh - var(--top))}
-.clips figcaption{position:absolute;left:0;top:0;margin:0;padding:16px var(--g) 40px;width:100%;color:#fff;font-weight:600;background:linear-gradient(#120e38c0,#120e3800);pointer-events:none}
+.clips figcaption{position:absolute;left:0;top:0;margin:0;padding:16px var(--g) 40px;width:100%;color:#fff;font-weight:600;background:linear-gradient(#120e38e6,#120e38a0 55%,#120e3800);pointer-events:none}
 /* mechanism */
 .mech .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px;align-items:center}
 .mech svg{width:100%;height:auto}.mech svg text{font:15px "Instrument Sans",sans-serif;fill:#cbd8f0}
