@@ -12,7 +12,7 @@ window.SITE = {
   // The button at the top of the home page that plays a short film of the portfolio. Set to null to remove it.
   summary: { label: "View portfolio summary as a video", video: "img/summary.mp4", poster: "img/summary.jpg", note: "75 seconds, no sound" },
   email: "russellkasdon@gmail.com",
-  linkedin: "https://www.linkedin.com/in/russell-c-kasdon",
+  linkedin: "https://www.linkedin.com/in/russell-kasdon",
 
   // Each project has a panel on the home page and its own page (#id).
   // Gallery slides: src + alt + caption. Add cut: true for a picture with its background removed,
