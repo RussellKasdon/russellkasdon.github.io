@@ -98,7 +98,8 @@
   };
   $("hobs").innerHTML = all(S.hobbies.filter(h => h.image), h => `<section class="over drift${h.narrow ? " narrow" : ""}"><img src="${e(h.image.src)}" alt="${e(h.image.alt)}"${h.image.focus ? ` style="object-position:${e(h.image.focus)}"` : ""}><div class="say pad"><h2>${e(h.title)}</h2><p>${e(h.text)}</p>${todo(h.todo)}</div></section>`)
     + `<section class="band blue"><div class="two pad">${all(S.hobbies.filter(h => !h.image), h => `<div><h3>${e(h.title)}</h3><p>${e(h.text)}</p>${h.link ? `<p><a href="${e(h.link)}">View project</a></p>` : ""}${h.todo && S.preview ? `<div style="margin-top:16px">${todo(h.todo)}</div>` : ""}</div>`)}</div></section>`;
-  $("links").innerHTML = `<a href="mailto:${e(S.email)}">${e(S.email)}</a><a href="${e(S.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`;
+  $("links").innerHTML = `<a href="mailto:${e(S.email)}">${e(S.email)}</a><a href="${e(S.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>${S.resume ? `<a href="${e(S.resume)}" target="_blank" rel="noopener">Resume (PDF)</a>` : ""}`;
+  if (S.resume) document.querySelectorAll("[data-resume]").forEach(a => { a.href = S.resume; a.hidden = false; });
 
   // They follow the scroll bar directly, so they also run when a computer has animation effects turned off.
   /* ---------- Exploded models. The parts are cut from Russell's own CAD views. t: 0 apart, 1 together ---------- */

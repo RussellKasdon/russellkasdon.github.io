@@ -28,7 +28,7 @@ a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit}
 .btn{min-height:50px;border-radius:12px;display:inline-flex;align-items:center;padding:0 24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
 .btn:hover{background:var(--ind)}.night .btn,.blue .btn,.over .btn{background:#fff;color:var(--ind)}.night .btn:hover,.blue .btn:hover,.over .btn:hover{background:var(--aqua);color:var(--ink)}
 .btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.alt:hover{background:var(--ink);color:#fff}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}.hero .btn{padding-inline:19px}
 /* header */
 header{position:sticky;top:0;z-index:5;background:var(--ice)}
 header .pad{display:flex;align-items:center;gap:20px;min-height:66px}header .pad>a{padding-block:8px}header img{height:38px;width:auto}

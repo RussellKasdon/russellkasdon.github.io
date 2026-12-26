@@ -13,6 +13,8 @@ window.SITE = {
   summary: { label: "View portfolio summary as a video", video: "img/summary.mp4", poster: "img/summary.jpg", note: "75 seconds, no sound" },
   email: "kasdonrussell@gmail.com",
   linkedin: "https://www.linkedin.com/in/russell-kasdon",
+  // One-page PDF without phone number or home town. The Resume buttons open it. Set to null to remove them.
+  resume: "https://russellkasdon.github.io/Russell_Kasdon_Resume.pdf",
 
   // Each project has a panel on the home page and its own page (#id).
   // Gallery slides: src + alt + caption. Add cut: true for a picture with its background removed,
