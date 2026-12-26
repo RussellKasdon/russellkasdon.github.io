@@ -147,7 +147,7 @@ window.SITE = {
   ],
   skills: [
     ["Mechanical", "Mechanical design, mechanisms, prototyping, material selection, tolerance analysis, GD&T, FEA, mechatronics"],
-    ["CAD", "Siemens NX, Creo, Onshape, SolidWorks, engineering drawings"],
+    ["CAD", "Siemens NX, Creo, Onshape, SolidWorks (basic), engineering drawings"],
     ["Fabrication", "3D printing, machine shop, laser cutting, design for manufacturing"],
     ["Testing and electronics", "Sensors, Arduino, electronic instrumentation, data collection and analysis"],
     ["Programming", "Python, Java, MATLAB and Simulink"],
