@@ -254,7 +254,7 @@ window.SITE = {
     { src: "img/art-eye.jpg", alt: "Close-up collage of a green eye in brown paper tones" },
     { src: "img/art-harbor.jpg", alt: "Harbor at sunset in purple and pink" },
     { src: "img/art-dog-collage.jpg", alt: "Collage of a yellow dog on a blue background" },
-    { src: "img/art-lamp.jpg", alt: "Painting of a yellow lamp, a cup and a blue book against pink" },
+    { src: "img/art-lamp.jpg", alt: "Real lamp, coffee cup, book and glasses made to look like a painting" },
     { src: "img/art-cans.jpg", alt: "Stack of seltzer cans drawn with construction lines" },
     { src: "img/art-shepherd.jpg", alt: "Colored pencil portrait of a dog holding a ball" },
     { src: "img/art-cherry.jpg", alt: "Cherry blossom tree beside a temple" },
