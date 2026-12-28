@@ -94,7 +94,7 @@
     const pics = await Promise.all((S.art || []).map(a => new Promise(done => { const i = new Image(); i.onload = i.onerror = () => done([a, i.naturalHeight / i.naturalWidth || 1]); i.src = a.src; })));
     const cols = Array.from({ length: innerWidth > 860 ? 4 : 2 }, () => ({ h: 0, l: [] }));
     pics.sort((a, b) => b[1] - a[1]).forEach(([a, h]) => { const c = cols.reduce((x, y) => y.h < x.h ? y : x); c.h += h; c.l.push(a); });
-    $("wall").innerHTML = all(cols, c => `<div>${all(c.l, zoom)}</div>`);
+    $("wall").innerHTML = all(cols, c => `<div>${all(c.l, a => a.caption ? `<figure>${zoom(a)}<figcaption>${e(a.caption)}</figcaption></figure>` : zoom(a))}</div>`);
   };
   $("hobs").innerHTML = all(S.hobbies.filter(h => h.image), h => `<section class="over drift${h.narrow ? " narrow" : ""}"><img src="${e(h.image.src)}" alt="${e(h.image.alt)}"${h.image.focus ? ` style="object-position:${e(h.image.focus)}"` : ""}><div class="say pad"><h2>${e(h.title)}</h2><p>${e(h.text)}</p>${todo(h.todo)}</div></section>`)
     + `<section class="band blue"><div class="two pad">${all(S.hobbies.filter(h => !h.image), h => `<div><h3>${e(h.title)}</h3><p>${e(h.text)}</p>${h.link ? `<p><a href="${e(h.link)}">View project</a></p>` : ""}${h.todo && S.preview ? `<div style="margin-top:16px">${todo(h.todo)}</div>` : ""}</div>`)}</div></section>`;
